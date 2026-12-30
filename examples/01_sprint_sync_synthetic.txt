@@ -1,0 +1,6 @@
+# Synthetic fixture: Weekly Sprint Sync (illustrative test data only)
+Alex (04:05): "Let's wrap up the Q2 pricing and release follow-ups before we end."
+Alex (04:12): "I'll send the updated pricing sheet to Ops before Thursday 5 PM."
+Sam (04:28): "Let me look into whether the webhook retries broke last night."
+Jordan (04:41): "I can update the landing copy once Legal signs off on the privacy wording."
+Alex (04:55): "Great, let's review all three notes in tomorrow's standup."
