@@ -1,0 +1,4 @@
+# Synthetic fixture: Legal & Approval Dependencies (illustrative test data only)
+Jordan (03:10): "I can publish the updated terms banner once Legal signs off on clause 4."
+Taylor (05:44): "I'm waiting on Security review before enabling the SSO toggle."
+Morgan (09:18): "I'll send the partner sandbox credentials once Finance approves the vendor form by Friday."
