@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/goalfyapp/meeting-commitment-triage-rules/blob/main/schema/commitment_item.schema.json",
+  "title": "CommitmentItem",
+  "description": "Schema for a deterministic tri-state meeting commitment item (confirmed, to_confirm, blocked).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "state",
+    "owner",
+    "action",
+    "deadline",
+    "quote",
+    "speaker",
+    "speaker_accepted",
+    "blocker",
+    "requires_human_approval"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable identifier for the commitment item within a meeting extraction."
+    },
+    "state": {
+      "type": "string",
+      "enum": ["confirmed", "to_confirm", "blocked"],
+      "description": "Tri-state commitment classification."
+    },
+    "original_state": {
+      "type": ["string", "null"],
+      "enum": ["confirmed", "to_confirm", "blocked", null],
+      "description": "Original LLM-proposed state before deterministic validation."
+    },
+    "owner": {
+      "type": ["string", "null"],
+      "description": "Explicit person accountable for executing the action."
+    },
+    "action": {
+      "type": ["string", "null"],
+      "description": "Concrete deliverable or task statement."
+    },
+    "deadline": {
+      "type": ["string", "null"],
+      "description": "Explicit due date or time window. Required for confirmed items."
+    },
+    "quote": {
+      "type": ["string", "null"],
+      "description": "Verbatim quote from the source transcript supporting the item."
+    },
+    "speaker": {
+      "type": ["string", "null"],
+      "description": "Speaker label attributed to the quote in the transcript."
+    },
+    "timestamp": {
+      "type": ["string", "null"],
+      "description": "Optional transcript timestamp such as 04:12."
+    },
+    "speaker_accepted": {
+      "type": ["boolean", "null"],
+      "description": "Whether the accountable owner personally accepted the commitment in the transcript."
+    },
+    "blocker": {
+      "type": ["string", "null"],
+      "description": "Upstream person, approval, or deliverable gating execution. Must be non-empty when state is blocked."
+    },
+    "requires_human_approval": {
+      "type": "boolean",
+      "const": true,
+      "description": "Always true. Downstream sends or assignments remain gated behind manual human review."
+    },
+    "downgrade_reasons": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "invalid_state",
+          "unverified_quote",
+          "speaker_quote_mismatch",
+          "speaker_owner_mismatch",
+          "third_party_volunteering",
+          "speaker_not_accepted",
+          "hedging_language",
+          "missing_owner",
+          "missing_action",
+          "missing_deadline",
+          "missing_blocker",
+          "blocking_condition_detected"
+        ]
+      },
+      "uniqueItems": true,
+      "default": [],
+      "description": "Deterministic rule codes explaining why an item was downgraded or corrected."
+    },
+    "matched_hedging_phrases": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Optional list of hedging phrases detected in the quote or action."
+    },
+    "matched_blocking_signals": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Optional list of blocking dependency signal codes detected in the quote or action."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "state": { "const": "confirmed" } },
+        "required": ["state"]
+      },
+      "then": {
+        "properties": {
+          "owner": { "type": "string", "minLength": 1 },
+          "action": { "type": "string", "minLength": 1 },
+          "deadline": { "type": "string", "minLength": 1 },
+          "quote": { "type": "string", "minLength": 1 },
+          "speaker": { "type": "string", "minLength": 1 },
+          "speaker_accepted": { "const": true }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "state": { "const": "blocked" } },
+        "required": ["state"]
+      },
+      "then": {
+        "properties": {
+          "blocker": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  ]
+}
