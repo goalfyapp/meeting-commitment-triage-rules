@@ -1,0 +1,4 @@
+# Synthetic fixture: Client Call with Hedging & Third-Party Volunteering (illustrative test data only)
+Maya (08:15): "I'll ask Sam to rebuild the onboarding checklist by Friday."
+Priya (11:03): "We should probably revisit the export timeout after the release."
+Riley (14:22): "I'll take a look and maybe circle back next week if I have bandwidth."
