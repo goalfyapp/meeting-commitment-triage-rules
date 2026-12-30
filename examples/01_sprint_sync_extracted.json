@@ -1,0 +1,41 @@
+[
+  {
+    "id": "sprint-01",
+    "state": "confirmed",
+    "owner": "Alex",
+    "action": "Send the updated pricing sheet to Ops",
+    "deadline": "Thursday 5 PM",
+    "quote": "I'll send the updated pricing sheet to Ops before Thursday 5 PM.",
+    "speaker": "Alex",
+    "timestamp": "04:12",
+    "speaker_accepted": true,
+    "blocker": null,
+    "requires_human_approval": false
+  },
+  {
+    "id": "sprint-02",
+    "state": "confirmed",
+    "owner": "Sam",
+    "action": "Investigate whether webhook retries broke last night",
+    "deadline": null,
+    "quote": "Let me look into whether the webhook retries broke last night.",
+    "speaker": "Sam",
+    "timestamp": "04:28",
+    "speaker_accepted": true,
+    "blocker": null,
+    "requires_human_approval": false
+  },
+  {
+    "id": "sprint-03",
+    "state": "blocked",
+    "owner": "Jordan",
+    "action": "Update the landing copy with approved privacy wording",
+    "deadline": null,
+    "quote": "I can update the landing copy once Legal signs off on the privacy wording.",
+    "speaker": "Jordan",
+    "timestamp": "04:41",
+    "speaker_accepted": true,
+    "blocker": "Legal sign-off on privacy wording",
+    "requires_human_approval": true
+  }
+]
