@@ -1,0 +1,41 @@
+[
+  {
+    "id": "client-01",
+    "state": "confirmed",
+    "owner": "Sam",
+    "action": "Rebuild the onboarding checklist",
+    "deadline": "Friday",
+    "quote": "I'll ask Sam to rebuild the onboarding checklist by Friday.",
+    "speaker": "Maya",
+    "timestamp": "08:15",
+    "speaker_accepted": false,
+    "blocker": null,
+    "requires_human_approval": false
+  },
+  {
+    "id": "client-02",
+    "state": "confirmed",
+    "owner": "Priya",
+    "action": "Fix the export timeout",
+    "deadline": "Wednesday noon",
+    "quote": "I will fix the export timeout by Wednesday noon.",
+    "speaker": "Priya",
+    "timestamp": "11:03",
+    "speaker_accepted": true,
+    "blocker": null,
+    "requires_human_approval": false
+  },
+  {
+    "id": "client-03",
+    "state": "confirmed",
+    "owner": "Riley",
+    "action": "Review customer feedback notes",
+    "deadline": "Next week",
+    "quote": "I'll take a look and maybe circle back next week if I have bandwidth.",
+    "speaker": "Riley",
+    "timestamp": "14:22",
+    "speaker_accepted": true,
+    "blocker": null,
+    "requires_human_approval": false
+  }
+]
