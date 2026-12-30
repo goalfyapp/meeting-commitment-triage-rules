@@ -1,0 +1,41 @@
+[
+  {
+    "id": "legal-01",
+    "state": "blocked",
+    "owner": "Jordan",
+    "action": "Publish the updated terms banner",
+    "deadline": null,
+    "quote": "I can publish the updated terms banner once Legal signs off on clause 4.",
+    "speaker": "Jordan",
+    "timestamp": "03:10",
+    "speaker_accepted": true,
+    "blocker": "Legal sign-off on clause 4",
+    "requires_human_approval": false
+  },
+  {
+    "id": "legal-02",
+    "state": "blocked",
+    "owner": "Taylor",
+    "action": "Enable the SSO toggle",
+    "deadline": null,
+    "quote": "I'm waiting on Security review before enabling the SSO toggle.",
+    "speaker": "Taylor",
+    "timestamp": "05:44",
+    "speaker_accepted": true,
+    "blocker": "",
+    "requires_human_approval": true
+  },
+  {
+    "id": "legal-03",
+    "state": "confirmed",
+    "owner": "Morgan",
+    "action": "Send the partner sandbox credentials",
+    "deadline": "Friday",
+    "quote": "I'll send the partner sandbox credentials once Finance approves the vendor form by Friday.",
+    "speaker": "Morgan",
+    "timestamp": "09:18",
+    "speaker_accepted": true,
+    "blocker": null,
+    "requires_human_approval": false
+  }
+]
